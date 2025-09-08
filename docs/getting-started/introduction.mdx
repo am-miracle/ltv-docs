@@ -1,58 +1,66 @@
 ---
 title: 'Introduction'
-description: 'Pinexio is a customizable, modern documentation template designed to help developers create, manage, and present their project documentation effortlessly. With support for MDX, light and dark themes, and a powerful content management system, Pinexio makes documentation easy and fun!'
-date: 2025-03-12
+description: 'LTV Finance is a revolutionary DeFi protocol that creates curatorless leveraged tokenized vaults with constant target loan-to-value ratios. Learn how to maximize your crypto yield securely with our trustless, permissionless system.'
+date: 2025-01-15
 ---
 
-# Welcome to **Pinexio**
+# Welcome to **LTV Finance**
 
-## The Ultimate Documentation Template
+## Curatorless Leveraged Tokenized Vaults
 
-Welcome to the **Pinexio** Documentation Template! 🎉 This template is designed to make your documentation journey seamless, flexible, and **beautiful**. Built with the latest technologies, **Pinexio** gives you everything you need to create, manage, and present your documentation effortlessly.
+Welcome to the **LTV Finance** Documentation! 🚀 LTV Finance revolutionizes DeFi by creating **curatorless leveraged tokenized vaults** with constant target loan-to-value ratios. Our protocol maximizes crypto yield securely through a **trustless**, **permissionless**, and **curatorless** system.
 
-## Why Choose Pinexio?
+## What is LTV Finance?
 
-With **Pinexio**, building documentation for your projects has never been easier. Whether you're documenting a personal project, a company product, or a blog, **Pinexio** has got you covered. Here's why you should give it a try:
+LTV Finance operates as an implementation of the **ERC-4626 vault standard**, managing collective leveraged positions within lending protocols. Unlike traditional yield-bearing tokens that require complex manual steps for leveraging, our leveraged tokens automatically optimize positions for you.
 
-- **Highly Customizable UI** 🌈: The template comes with a flexible, highly customizable UI that can adapt to both **light** and **dark themes**. With just a few tweaks in the `global.css` file, you can create the perfect look for your documentation.
-- **Minimal UI Libraries (95% Custom-built)** 🚀: While we use minimal third-party UI libraries, **Pinexio** gives you a sleek and unique UI with almost everything custom-built for maximum performance and flexibility.
-- **Effortless Content Management with MDX** 📚: The **MDX** support allows you to write your documentation in a highly readable, rich format while including JSX components. No more struggles with mixing Markdown and JSX.
-- **Powerful Contentlayer Integration** 🔍: Thanks to **Contentlayer**, your MDX pages are automatically indexed and fully searchable. Just drop an MDX file in the `/docs` folder, and a new page is created, ready for the world to see! Plus, the search bar is automatically updated to reflect new content.
+### Key Features
 
-## What Makes Pinexio Special?
+- **Trustless**: No need to trust centralized entities
+- **Permissionless**: Open access for all users
+- **Curatorless**: Automated management without human intervention
+- **Constant Target LTV**: Maintains optimal loan-to-value ratios automatically
+- **ERC-4626 Compliant**: Standard vault interface for seamless integration
 
-Pinexio solves a common problem for developers who struggle with creating and managing documentation. With extensive research and development, we've built the solution to make this process **fast**, **efficient**, and **scalable**.
+## How It Works
 
-Here’s what makes Pinexio stand out:
+The LTV protocol continuously rebalances to maintain a target loan-to-value (LTV) ratio in a permissionless manner using **incentive-driven auctions**. Each time a user deposits or withdraws assets, the vault:
 
-- **Zero Setup Hassle**: Simply create an MDX file in the `/docs` folder, and your page is live. It’s that simple!
-- **Searchable Pages**: All your documentation pages are instantly searchable, with Contentlayer ensuring fast indexing.
-- **Built for Modern Development**: We’re using cutting-edge technologies to give you the best experience:
-  - **Next.js 15** for the most performant, SEO-friendly React framework.
-  - **Tailwind CSS 4** for responsive, customizable design with minimal effort.
-  - **MDX** to easily blend documentation with interactive React components.
+1. **Recalculates** the optimal collateral-to-borrow ratio
+2. **Adjusts** through automated auctions
+3. **Maintains** the target leverage automatically
 
-## Technologies Behind Pinexio
+## Supported Integrations
 
-- **Next.js 15** (Latest React Framework)
-- **Tailwind CSS 4** (Modern, utility-first CSS framework)
-- **MDX** (Markdown + JSX for rich content)
-- **Contentlayer** (Seamless content management)
+### Lending Protocols
+- **Aave** - Leading DeFi lending protocol
+- **Spark** - MakerDAO's lending platform
+- **Compound** - Decentralized money markets
+- **Morpho** - Capital-efficient lending
+
+### Supported Assets
+- **LIDO** - Liquid staking tokens
+- **ether.fi** - Liquid restaking
+- **Rocket Pool** - Decentralized Ethereum staking
+- **DAI** - Decentralized stablecoin
+- **Mellow** - Restaking protocols
+- **Ethena** - Synthetic dollar protocol
+
+## Testnet Access
+
+LTV Protocol is live on **Sepolia Testnet** with a fully functional implementation featuring:
+- Dual EIP-4626 vault system
+- Automated leverage management
+- Auction-based rebalancing
+- Complete contract architecture
+
+## Research & Development
+
+Our comprehensive mathematical framework and formal model demonstrate how we develop curatorless leveraged tokenized vaults. The complete model is detailed in our [protocol paper](/docs/research/paper).
 
 ---
 
-Pinexio is **open-source**, which means it's free to use and customize to your needs. Whether you're documenting your personal projects or building something bigger, Pinexio is here to make your life easier.
+Ready to explore the future of DeFi? Start with our [Quick Start Guide](/docs/getting-started/quick-start) or dive into the [Protocol Overview](/docs/protocol/overview).
 
-## Ready to Start?
+[Visit Main Site](https://ltv.finance) | [GitHub Repository](https://github.com/ltvprotocol)
 
-The best part? You don't need to be an expert to get started. Simply clone the repository, and you'll have a powerful documentation site up and running in no time!
-
----
-
-Need help? Got questions? Open an issue on our GitHub repository or join our community for support and feedback. Let's make documentation fun again! 🚀
-
-[Link to Demo](#) | [View GitHub Repo](https://github.com/sanjayc208/pinexio)
-
----
-
-_Happy Documenting! 📝_

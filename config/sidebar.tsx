@@ -1,127 +1,168 @@
-import { Component, Paintbrush, Rocket, Search, Wrench } from 'lucide-react';
+import {
+  BookOpen,
+  FileText,
+  Settings,
+  Zap,
+  Shield,
+  Code,
+  Users,
+  TrendingUp,
+  Play,
+  Download,
+  Eye,
+  Gavel,
+  FileCode,
+  Hammer,
+  Database,
+  Link,
+  TestTube,
+  Coins,
+  Book,
+  Calculator,
+  Lock,
+} from 'lucide-react';
 
-export const sidebarNav = [
+export interface SidebarNavItem {
+  title: string;
+  defaultOpen: boolean;
+  href?: string;
+  pages?: {
+    title: string;
+    href: string;
+    icon?: React.ReactElement;
+  }[];
+}
+
+export const sidebarNav: SidebarNavItem[] = [
   {
     title: 'Getting Started',
-    icon: <Rocket className="h-5 w-5" />,
     defaultOpen: true,
     pages: [
       {
         title: 'Introduction',
         href: '/docs/getting-started/introduction',
-      },
-      {
-        title: 'Installation',
-        href: '/docs/getting-started/installation',
+        icon: <BookOpen className="h-4 w-4" />,
       },
       {
         title: 'Quick Start',
         href: '/docs/getting-started/quick-start',
+        icon: <Zap className="h-4 w-4" />,
+      },
+      {
+        title: 'Installation',
+        href: '/docs/getting-started/installation',
+        icon: <Download className="h-4 w-4" />,
       },
     ],
   },
   {
-    title: 'Components',
-    icon: <Component className="h-5 w-5" />,
+    title: 'Protocol',
+    defaultOpen: true,
+    pages: [
+      {
+        title: 'Overview',
+        href: '/docs/protocol/overview',
+        icon: <Eye className="h-4 w-4" />,
+      },
+      {
+        title: 'ERC-4626 Implementation',
+        href: '/docs/protocol/erc-4626',
+        icon: <Shield className="h-4 w-4" />,
+      },
+      {
+        title: 'LTV Ratio Management',
+        href: '/docs/protocol/ltv-ratio',
+        icon: <TrendingUp className="h-4 w-4" />,
+      },
+      {
+        title: 'Auction System',
+        href: '/docs/protocol/auctions',
+        icon: <Gavel className="h-4 w-4" />,
+      },
+    ],
+  },
+  {
+    title: 'Smart Contracts',
     defaultOpen: false,
     pages: [
       {
-        title: 'Button',
-        href: '/docs/components/button',
+        title: 'Vault Contract',
+        href: '/docs/contracts/vault',
+        icon: <Database className="h-4 w-4" />,
       },
       {
-        title: 'Input',
-        href: '/docs/components/input',
+        title: 'Auction Contract',
+        href: '/docs/contracts/auction',
+        icon: <Hammer className="h-4 w-4" />,
       },
       {
-        title: 'Label',
-        href: '/docs/components/label',
-      },
-      {
-        title: 'Checkbox',
-        href: '/docs/components/checkbox',
-      },
-      {
-        title: 'Search Button',
-        href: '/docs/components/search-button',
-      },
-      {
-        title: 'Tabs',
-        href: '/docs/components/tabs',
-      },
-      {
-        title: 'Sidebar',
-        href: '/docs/components/sidebar',
-      },
-      {
-        title: 'Steps',
-        href: '/docs/components/steps',
-      },
-      {
-        title: 'Syntax Highlighter',
-        href: '/docs/components/syntax-highlighter',
-      },
-      {
-        title: 'Folder Tree',
-        href: '/docs/components/folder-tree',
-      },
-      {
-        title: 'Note',
-        href: '/docs/components/note',
-      },
-      {
-        title: 'Menu',
-        href: '/docs/components/menu',
-      },
-      {
-        title: 'Popover',
-        href: '/docs/components/popover',
-      },
-      {
-        title: 'Dialog',
-        href: '/docs/components/dialog',
-      },
-      {
-        title: 'Select',
-        href: '/docs/components/select',
+        title: 'ABI Reference',
+        href: '/docs/contracts/abi',
+        icon: <FileCode className="h-4 w-4" />,
       },
     ],
   },
   {
-    title: 'Customization',
-    icon: <Wrench className="h-5 w-5" />,
-    defaultOpen: true,
+    title: 'Integrations',
+    defaultOpen: false,
     pages: [
       {
-        title: 'Sidebar',
-        href: '/docs/customization/sidebar',
+        title: 'Lending Protocols',
+        href: '/docs/integrations/lending',
+        icon: <Users className="h-4 w-4" />,
       },
       {
-        title: 'Toc',
-        href: '/docs/customization/toc',
+        title: 'Asset Support',
+        href: '/docs/integrations/assets',
+        icon: <Coins className="h-4 w-4" />,
       },
       {
-        title: 'Font',
-        href: '/docs/customization/font',
-      },
-      {
-        title: 'SEO and Social Sharing',
-        href: '/docs/customization/seo-and-social-sharing',
+        title: 'Connectors',
+        href: '/docs/integrations/connectors',
+        icon: <Link className="h-4 w-4" />,
       },
     ],
   },
   {
-    title: 'Theme',
-    icon: <Paintbrush className="h-5 w-5" />,
-    defaultOpen: true,
-    href: '/docs/theme',
-    pages: [],
+    title: 'Testnet',
+    defaultOpen: false,
+    pages: [
+      {
+        title: 'Ghost Testnet',
+        href: '/docs/testnet/ghost',
+        icon: <TestTube className="h-4 w-4" />,
+      },
+      {
+        title: 'Getting Test Tokens',
+        href: '/docs/testnet/tokens',
+        icon: <Coins className="h-4 w-4" />,
+      },
+      {
+        title: 'Testing Guide',
+        href: '/docs/testnet/testing',
+        icon: <Play className="h-4 w-4" />,
+      },
+    ],
   },
   {
-    title: 'Search Bar',
-    icon: <Search className="h-5 w-5" />,
-    defaultOpen: true,
-    href: '/docs/search-bar',
-    pages: [],
+    title: 'Research',
+    defaultOpen: false,
+    pages: [
+      {
+        title: 'Protocol Paper',
+        href: '/docs/research/paper',
+        icon: <Book className="h-4 w-4" />,
+      },
+      {
+        title: 'Mathematical Framework',
+        href: '/docs/research/mathematics',
+        icon: <Calculator className="h-4 w-4" />,
+      },
+      {
+        title: 'Security Model',
+        href: '/docs/research/security',
+        icon: <Lock className="h-4 w-4" />,
+      },
+    ],
   },
 ];

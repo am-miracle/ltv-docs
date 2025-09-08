@@ -1,48 +1,76 @@
-<a href="https://pinexio.vercel.app/">
-<p align="center">
-  <img src="./public/logos/pinedocs.png"  align="center" alt="fox logo" width="200px">
-  <h1 align="center"> PINEXIO </h1>
-  <p align="center">
-   Pinexio is a modern, customizable documentation template built for Next.js 15, Tailwind CSS 4, and MDX. It makes creating, managing, and presenting your project documentation effortless.
-  </p>
-</p>
-</a>
+# LTV Finance Documentation
 
-## Why Pinexio?
+Documentation for LTV Finance - Curatorless Leveraged Tokenized Vaults with Constant Target Loan-To-Value Ratio.
 
-- **Customizable UI** 🌈: Tailor the design to your needs with light/dark themes and minimal UI libraries.
-- **MDX Support** 📚: Write rich, interactive documentation with JSX components.
-- **Automatic Content Indexing** 🔍: Thanks to Contentlayer, MDX pages are automatically indexed and searchable.
-- **Zero Setup Hassle** 🚀: Add an MDX file to `/docs`, and it’s instantly live.
+## About LTV Finance
 
-## Key Technologies
+LTV Finance is a revolutionary DeFi protocol that creates curatorless leveraged tokenized vaults with constant target loan-to-value ratios. Our protocol maximizes crypto yield securely through a trustless, permissionless, and curatorless system.
 
-- **Next.js 15** for SEO-friendly, performant documentation.
-- **Tailwind CSS 4** for responsive design.
-- **MDX** to blend documentation with React components.
-- **Contentlayer** for seamless content management.
+## Features
 
-## Get Started
+- **Trustless**: No need to trust centralized entities
+- **Permissionless**: Open access for all users
+- **Curatorless**: Automated management without human intervention
+- **Constant Target LTV**: Maintains optimal loan-to-value ratios automatically
+- **ERC-4626 Compliant**: Standard vault interface for seamless integration
 
-1. Clone the repo.
-2. Add your documentation as MDX files in the `/docs` folder.
-3. Start building!
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18+
+- npm or pnpm
+
+### Installation
+
+```bash
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+```
+
+### Building for Production
+
+```bash
+# Build the documentation site
+npm run build
+
+# Start production server
+npm start
+```
+
+## Documentation Structure
+
+- **Getting Started**: Introduction, Quick Start, Installation
+- **Protocol**: Overview, ERC-4626 Implementation, LTV Ratio Management, Auction System
+- **Smart Contracts**: Vault Contract, Auction Contract, ABI Reference
+- **Integrations**: Lending Protocols, Asset Support, Connectors
+- **Testnet**: Ghost Testnet, Getting Test Tokens, Testing Guide
+- **Research**: Protocol Paper, Mathematical Framework, Security Model
+
+## Technologies
+
+- **Next.js 15**: Latest React framework
+- **Tailwind CSS 4**: Modern utility-first CSS framework
+- **MDX**: Markdown + JSX for rich content
+- **Contentlayer**: Seamless content management
+- **TypeScript**: Type-safe development
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Submit a pull request
 
 ## Links
 
-- [View Demo](https://pinexio.vercel.app)
-- [GitHub Repo](https://github.com/sanjayc208/pinexio)
+- [Main Website](https://ltv.finance)
+- [GitHub Repository](https://github.com/ltvprotocol)
+- [Documentation](https://docs.ltv.finance)
 
----
+## License
 
-## 🚀 Deploy to Vercel in Seconds
-
-Want to get your Next.js app live with zero hassle? Vercel, built by the creators of Next.js, makes deployment a breeze!
-
-Check out the [Next.js deployment guide](https://nextjs.org/docs/deployment) for all the details and tips on how to deploy like a pro.
-
-Ready to go live? Click the button below and deploy your app in just a few clicks! 🔥
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/sanjayc208/pinexio)
-
-_Pinexio is open-source and free to use. Happy documenting!_ 🚀
+MIT License - see LICENSE file for details.

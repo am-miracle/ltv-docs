@@ -17,17 +17,32 @@ type TocData = {
 export const TocData: TocData = {
   'getting-started/introduction': [
     {
-      title: 'Welcome to Pinexio',
-      href: '/docs/getting-started/introduction#welcome-to-pinexio',
+      title: 'Welcome to LTV Finance',
+      href: '/docs/getting-started/introduction#welcome-to-ltv-finance',
       pages: [
         {
-          title: 'Why Choose Pinexio',
-          href: '/docs/getting-started/introduction#why-choose-pinexio',
+          title: 'What is LTV Finance?',
+          href: '/docs/getting-started/introduction#what-is-ltv-finance',
         },
-
         {
-          title: 'What Makes Pinexio Special',
-          href: '/docs/getting-started/introduction#what-makes-pinexio-special',
+          title: 'Key Features',
+          href: '/docs/getting-started/introduction#key-features',
+        },
+        {
+          title: 'How It Works',
+          href: '/docs/getting-started/introduction#how-it-works',
+        },
+        {
+          title: 'Supported Integrations',
+          href: '/docs/getting-started/introduction#supported-integrations',
+        },
+        {
+          title: 'Testnet Access',
+          href: '/docs/getting-started/introduction#testnet-access',
+        },
+        {
+          title: 'Research & Development',
+          href: '/docs/getting-started/introduction#research--development',
         },
       ],
     },

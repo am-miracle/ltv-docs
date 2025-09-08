@@ -1,0 +1,53 @@
+---
+title: 'Protocol Overview'
+description: 'Understand the LTV protocol architecture and core concepts'
+date: 2025-01-15
+---
+
+# Protocol Overview
+
+## Architecture
+
+LTV Finance is built on a foundation of smart contracts that work together to create leveraged tokenized vaults with constant target loan-to-value ratios.
+
+### Core Components
+
+1. **Vault Contracts**: ERC-4626 compliant vaults that manage user deposits
+2. **Auction System**: Automated rebalancing through incentive-driven auctions
+3. **Lending Protocol Connectors**: Interfaces with various DeFi lending protocols
+4. **Oracle Integration**: Price feeds for accurate LTV calculations
+
+## How It Works
+
+### 1. Deposit Phase
+- Users deposit assets into the vault
+- Vault calculates optimal leverage ratio
+- Assets are deployed to lending protocols
+
+### 2. Rebalancing Phase
+- Continuous monitoring of LTV ratios
+- Automatic auctions when rebalancing is needed
+- Incentive-driven mechanism ensures optimal execution
+
+### 3. Withdrawal Phase
+- Users can withdraw their share of the vault
+- Automatic unwinding of leveraged positions
+- Proportional distribution of assets
+
+## Key Benefits
+
+- **Automated Management**: No manual intervention required
+- **Optimal Leverage**: Maintains target LTV ratios automatically
+- **Risk Management**: Built-in safeguards and monitoring
+- **Composability**: Works with existing DeFi infrastructure
+
+## Security Model
+
+The protocol implements multiple layers of security:
+
+- Smart contract audits
+- Formal verification of critical components
+- Decentralized governance
+- Emergency pause mechanisms
+
+Learn more about our [Security Model](/docs/research/security).

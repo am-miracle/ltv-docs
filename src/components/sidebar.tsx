@@ -130,7 +130,10 @@ export function MainContent({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn('flex flex-col h-screen overflow-auto w-full', className)}
+      className={cn(
+        'flex flex-col h-screen overflow-auto w-full scrollbar-hide',
+        className
+      )}
       {...props}
     />
   );
@@ -160,7 +163,7 @@ export function Sidebar({
             fixed top-0 bottom-0 z-50 flex flex-col
             ${side === 'left' ? 'left-0' : 'right-0'}
             ${isOpen ? 'translate-x-0' : side === 'left' ? '-translate-x-full' : 'translate-x-full'}
-            w-[85vw] max-w-[300px] bg-white dark:bg-gray-900 
+            w-[85vw] max-w-[300px] bg-sidebar text-gray-900 dark:text-gray-100
             ${side === 'left' ? 'border-r' : 'border-l'} border-border
             transition-transform duration-300 ease-in-out
           `,
@@ -168,7 +171,9 @@ export function Sidebar({
           )}
           style={{ maxWidth: `${maxWidth}px` }}
           {...props}
-        />
+        >
+          {children}
+        </aside>
       </>
     );
   }
@@ -234,10 +239,14 @@ export function SidebarContent({
   className,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
-  const { isOpen, showIconsOnCollapse } = useSidebar();
+  const { isOpen, showIconsOnCollapse, isMobile } = useSidebar();
   return isOpen || showIconsOnCollapse ? (
     <div
-      className={cn('flex-1 overflow-auto px-3 py-2', className)}
+      className={cn(
+        'flex-1 overflow-auto px-3 py-2 scrollbar-hide',
+        isMobile && 'px-4 py-3',
+        className
+      )}
       {...props}
     />
   ) : null;
@@ -339,14 +348,14 @@ export function SidebarMenuItem({
       <div className="flex items-center">
         {icon && (
           <span
-            className={`${isActive ? 'font-medium' : 'text-gray-500 dark:text-gray-400'} ${isOpen ? 'mr-3' : ''}`}
+            className={`${isActive ? 'font-medium text-sidebar-primary' : 'text-sidebar-foreground/70'} ${isOpen ? 'mr-3' : ''}`}
           >
             {icon}
           </span>
         )}
         {isOpen && (
           <span
-            className={`${isActive ? 'bg-accent text-accent-foreground' : 'text-gray-700 dark:text-gray-300'}`}
+            className={`${isActive ? 'bg-sidebar-accent text-sidebar-accent-foreground' : 'text-gray-900 dark:text-gray-100'}`}
           >
             {label}
           </span>
@@ -371,8 +380,8 @@ export function SidebarMenuItem({
             flex items-center justify-between w-full p-2 rounded-md
             ${
               isActive
-                ? 'bg-accent text-accent-foreground'
-                : 'hover:bg-accent text-gray-700 dark:text-gray-300'
+                ? 'bg-sidebar-accent text-sidebar-accent-foreground'
+                : 'hover:bg-sidebar-accent text-gray-900 dark:text-gray-100'
             }
             ${!isOpen ? 'justify-center' : ''}
           `}
@@ -386,8 +395,8 @@ export function SidebarMenuItem({
             flex items-center justify-between w-full p-2 rounded-md
             ${
               isActive
-                ? 'bg-sidebar text-blue-500'
-                : 'hover:bg-accent text-gray-700 dark:text-gray-300'
+                ? 'bg-sidebar-accent text-sidebar-accent-foreground'
+                : 'hover:bg-sidebar-accent text-gray-900 dark:text-gray-100'
             }
             ${!isOpen ? 'justify-center' : ''}
           `}
@@ -410,10 +419,12 @@ export function NestedLink({
   children,
   href = '#',
   isActive: propIsActive,
+  icon,
 }: {
   children: React.ReactNode;
   href?: string;
   isActive?: boolean;
+  icon?: React.ReactNode;
 }) {
   const pathname = usePathname();
   const { isMobile, setIsOpen } = useSidebar();
@@ -433,11 +444,18 @@ export function NestedLink({
     <Link
       href={href}
       className={`
-        block py-1 px-2 rounded-md text-sm
-        ${isActive ? 'bg-accent text-accent-foreground' : 'hover:bg-accent'}
+        flex items-center gap-2 py-1 px-2 rounded-md text-sm
+        ${isActive ? 'bg-sidebar-accent text-sidebar-accent-foreground' : 'hover:bg-sidebar-accent text-gray-900 dark:text-gray-100'}
       `}
       onClick={handleClick}
     >
+      {icon && (
+        <span
+          className={`${isActive ? 'text-sidebar-accent-foreground' : 'text-gray-600 dark:text-gray-400'}`}
+        >
+          {icon}
+        </span>
+      )}
       {children}
     </Link>
   );
@@ -491,7 +509,7 @@ export function SidebarHeaderTitle({
   return (
     <h1
       className={cn(
-        'text-3xl font-stretch-110% -tracking-tighter text-black dark:text-white truncate',
+        'text-3xl font-stretch-110% -tracking-tighter text-gray-900 dark:text-gray-100 truncate',
         className
       )}
       {...props}

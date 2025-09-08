@@ -78,42 +78,122 @@ import { Label } from '@/components/label';
 import { Input } from '@/components/input';
 
 const components = {
-  h1: ({ className, ...children }: React.HTMLAttributes<HTMLElement>) => (
-    <h1
-      className={`text-3xl font-semibold mt-3 mb-3 ${className}`}
-      {...children}
-    />
-  ),
-  h2: ({ className, ...props }: React.HTMLAttributes<HTMLElement>) => {
+  h1: ({
+    className,
+    children,
+    ...props
+  }: React.HTMLAttributes<HTMLElement>) => {
+    const generateId = (text: string) => {
+      return text
+        .toLowerCase()
+        .replace(/[^\w\s-]/g, '')
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-')
+        .trim();
+    };
+
+    const id =
+      props.id || (typeof children === 'string' ? generateId(children) : '');
+
+    return (
+      <h1
+        id={id}
+        className={`text-3xl font-semibold mt-3 mb-3 ${className}`}
+        {...props}
+      >
+        {children}
+      </h1>
+    );
+  },
+  h2: ({
+    className,
+    children,
+    ...props
+  }: React.HTMLAttributes<HTMLElement>) => {
+    const generateId = (text: string) => {
+      return text
+        .toLowerCase()
+        .replace(/[^\w\s-]/g, '')
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-')
+        .trim();
+    };
+
+    const id =
+      props.id || (typeof children === 'string' ? generateId(children) : '');
+
     return (
       <Link
-        href={`#${props.id}`}
+        href={`#${id}`}
         className={'cursor-pointer group relative items-center w-fit'}
       >
-        <h1
+        <h2
+          id={id}
           className={`flex text-2xl hover:underline font-semibold mt-8 mb-4 gap-1 ${className}`}
           {...props}
         >
-          {props.children}
+          {children}
           <span className="text-2xl text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity">
             #
           </span>
-        </h1>
+        </h2>
       </Link>
     );
   },
-  h3: ({ className, ...children }: React.HTMLAttributes<HTMLElement>) => (
-    <h3
-      className={`text-xl font-semibold mt-6 mb-3 ${className}`}
-      {...children}
-    />
-  ),
-  h4: ({ className, ...children }: React.HTMLAttributes<HTMLElement>) => (
-    <h4
-      className={`text-lg font-semibold mt-6 mb-3 ${className}`}
-      {...children}
-    />
-  ),
+  h3: ({
+    className,
+    children,
+    ...props
+  }: React.HTMLAttributes<HTMLElement>) => {
+    const generateId = (text: string) => {
+      return text
+        .toLowerCase()
+        .replace(/[^\w\s-]/g, '')
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-')
+        .trim();
+    };
+
+    const id =
+      props.id || (typeof children === 'string' ? generateId(children) : '');
+
+    return (
+      <h3
+        id={id}
+        className={`text-xl font-semibold mt-6 mb-3 ${className}`}
+        {...props}
+      >
+        {children}
+      </h3>
+    );
+  },
+  h4: ({
+    className,
+    children,
+    ...props
+  }: React.HTMLAttributes<HTMLElement>) => {
+    const generateId = (text: string) => {
+      return text
+        .toLowerCase()
+        .replace(/[^\w\s-]/g, '')
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-')
+        .trim();
+    };
+
+    const id =
+      props.id || (typeof children === 'string' ? generateId(children) : '');
+
+    return (
+      <h4
+        id={id}
+        className={`text-lg font-semibold mt-6 mb-3 ${className}`}
+        {...props}
+      >
+        {children}
+      </h4>
+    );
+  },
   p: ({ className, ...children }: React.HTMLAttributes<HTMLElement>) => (
     <p className={`my-4 leading-7 ${className}`} {...children} />
   ),

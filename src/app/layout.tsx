@@ -1,11 +1,11 @@
-import { Geist } from 'next/font/google';
+import { Roboto_Mono } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/theme-provider';
 import { Metadata } from 'next';
 import { meta } from '../../config/meta';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const robotoMono = Roboto_Mono({
+  variable: '--font-roboto-mono',
   subsets: ['latin'],
 });
 
@@ -20,7 +20,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         className={`
-          ${geistSans.className}
+          ${robotoMono.className}
           text-sm
           font-regular tracking-wide antialiased`}
       >

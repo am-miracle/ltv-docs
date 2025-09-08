@@ -8,8 +8,6 @@ type tParams = Promise<{ slug: string[] }>;
 
 export const generateStaticParams = async () => {
   return allDocs.map((doc) => {
-    // For a path like "getting-started/introduction",
-    // this creates { slug: ['getting-started', 'introduction'] }
     const slugArray = doc._raw.flattenedPath.split('/');
     return { slug: slugArray };
   });
@@ -34,22 +32,15 @@ export const generateMetadata = async ({ params }: { params: tParams }) => {
 
 const DocsPage = async ({ params }: { params: tParams }) => {
   const awaitedParams = await params;
-  // Join the slug array back into a path string
   const path = awaitedParams.slug.join('/');
   const doc = allDocs.find((doc) => doc._raw.flattenedPath === path);
 
   if (!doc) notFound();
   return (
-    <div className={`grid xl:grid xl:grid-cols-[1fr_270px]`}>
-      <article className="overflow-auto">
+    <div className={`grid xl:grid xl:grid-cols-[1fr_270px] `}>
+      <article>
         <div className="mb-8 text-center">
           <Breadcrumb path={doc.url} />
-          {/* {doc.date && (
-            <time dateTime={doc.date} className="mb-1 text-xs text-gray-600">
-              {format(parseISO(doc.date), 'LLLL d, yyyy')}
-            </time>
-          )}
-          <h1 className="text-3xl font-bold">{doc.title}</h1> */}
         </div>
         <Mdx code={doc.body.code} />
       </article>

@@ -1,50 +1,53 @@
 export const meta = {
-  metadataBase: new URL('https://pinexio.vercel.app'),
-  title: 'Pinexio - Documentation template',
+  metadataBase: new URL('https://docs.ltv.finance'),
+  title: 'LTV Finance - Documentation',
   description:
-    'A customizable Open Source documentation template built with Next.js',
-  authors: [{ name: 'Sanjay Rajeev' }],
+    'Documentation for LTV Finance - Curatorless Leveraged Tokenized Vaults with Constant Target Loan-To-Value Ratio',
+  authors: [{ name: 'LTV Finance Team' }],
   keywords: [
-    'Pinexio',
-    'documentation template',
-    'template',
-    'Next.js',
-    'React',
-    'JavaScript',
+    'LTV Finance',
+    'LTV Protocol',
+    'leveraged tokens',
+    'DeFi',
+    'Ethereum',
+    'ERC-4626',
+    'vaults',
+    'lending protocols',
+    'yield farming',
+    'cryptocurrency',
+    'blockchain',
+    'smart contracts',
   ],
-  publisher: 'Sanjay Rajeev',
-  creator: 'Sanjay Rajeev',
+  publisher: 'LTV Finance',
+  creator: 'LTV Finance',
   openGraph: {
     type: 'website',
-    title: 'Pinexio - Documentation Template',
+    title: 'LTV Finance - Documentation',
     description:
-      'A customizable open-source documentation template built with Next.js.',
+      'Documentation for LTV Finance - Curatorless Leveraged Tokenized Vaults with Constant Target Loan-To-Value Ratio',
     images: [
       {
         url: '/og_image.png',
         width: 1200,
         height: 630,
-        alt: 'Pinexio Documentation Template',
+        alt: 'LTV Finance Documentation',
       },
     ],
   },
   twitter: {
-    card: 'summary_large_image', // Type of Twitter card
-    title: 'Pinexio - Documentation Template', // Twitter card title
+    card: 'summary_large_image',
+    title: 'LTV Finance - Documentation',
     description:
-      'A customizable open-source documentation template built with Next.js.', // Twitter card description
-    images: ['/og_image.png'], // Image used in the Twitter card
-    creator: '@sanjayrajeev', // Twitter handle of the content creator (optional)
+      'Documentation for LTV Finance - Curatorless Leveraged Tokenized Vaults with Constant Target Loan-To-Value Ratio',
+    images: ['/og_image.png'],
+    creator: '@ltvprotocol',
   },
   // SEO Enhancements
   alternates: {
-    canonical: 'https://pinexio.vercel.app', // Set the canonical URL
+    canonical: 'https://docs.ltv.finance',
   },
-  robots: 'index, follow', // Allows search engines to index and follow links
-  // Optional: Hreflang for multilingual content (if applicable)
+  robots: 'index, follow',
   hreflang: {
-    en: 'https://pinexio.vercel.app', // English version URL
-    // Add more hreflang if you have other languages (example: Spanish)
-    // "es": "https://pinexio.vercel.app/es",
+    en: 'https://docs.ltv.finance',
   },
 };

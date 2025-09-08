@@ -22,13 +22,14 @@ import {
   UserAvatar,
   NestedLink,
 } from '@/components/sidebar';
-import { Github } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-
+import { RiGithubFill } from '@remixicon/react';
 import Header from '@/components/header';
 import { ModeToggle } from '@/components/mode-toggle';
 import { Button } from '@/components/button';
 import { useIsMobile } from '@/hooks/use-mobile';
+import PageWrapper from '@/components/page-wrapper';
 
 export default function DocsLayout({
   children,
@@ -44,27 +45,26 @@ export default function DocsLayout({
       <SidebarProvider
         defaultOpen={isMobile ? false : true}
         defaultSide="left"
-        defaultMaxWidth={280}
+        defaultMaxWidth={310}
         showIconsOnCollapse={true}
       >
         <Sidebar>
           <SidebarHeader>
-            <SidebarHeaderLogo
-              logo={
-                <Image
-                  alt="logo"
-                  className={'h-auto w-aut dark:invert'}
-                  width={100}
-                  height={100}
-                  src={`/logos/pinedocs.png`}
-                />
-              }
-            />
-
-            <Link href={'/'} className="flex flex-1 gap-3">
-              <SidebarHeaderTitle>
-                PINE<span className="text-4xl">X</span>IO
-              </SidebarHeaderTitle>
+            <Link href={'/'} className="flex flex-1 gap-3 items-center">
+              <Image
+                alt="LTV Finance Logo"
+                className="h-8 w-auto dark:hidden"
+                width={120}
+                height={32}
+                src="/logos/short-logo-black.svg"
+              />
+              <Image
+                alt="LTV Finance Logo"
+                className="h-8 w-auto dark:block hidden"
+                width={120}
+                height={32}
+                src="/logos/short-logo-white.svg"
+              />
             </Link>
           </SidebarHeader>
           <SidebarContent>
@@ -73,12 +73,11 @@ export default function DocsLayout({
                 isCollapsable={section.pages && section.pages.length > 0}
                 key={section.title}
                 label={section.title}
-                href={section.href}
-                icon={section.icon}
+                href={section.href || undefined}
                 defaultOpen={section.defaultOpen}
               >
                 {section.pages?.map((page) => (
-                  <NestedLink key={page.href} href={page.href}>
+                  <NestedLink key={page.href} href={page.href} icon={page.icon}>
                     {page.title}
                   </NestedLink>
                 ))}
@@ -87,23 +86,20 @@ export default function DocsLayout({
           </SidebarContent>
 
           <SidebarFooter>
-            <UserAvatar>
-              {
-                <Image
-                  alt="logo"
-                  src={'https://avatars.githubusercontent.com/u/24631970?v=4'}
-                  width={100}
-                  height={100}
-                />
-              }
-            </UserAvatar>
-            <div className="flex flex-col">
-              <span className="text-sm font-medium text-gray-900 dark:text-white">
-                Sanjay Rajeev
-              </span>
-              <span className="text-xs text-gray-500 dark:text-gray-400">
-                sanjayc208@gmail.com
-              </span>
+            <Link href={'/docs/getting-started/introduction'}>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <div className="flex items-center justify-between w-full group">
+              <Link
+                href=""
+                className="text-sm font-medium text-gray-900 dark:text-gray-100 group"
+              >
+                Get started
+              </Link>
+              <Link href={'/docs/getting-started/introduction'}>
+                <ArrowRight className="h-4 w-4 group-hover:hidden" />
+                <ArrowUpRight className="h-4 w-4 hidden group-hover:block" />
+              </Link>
             </div>
           </SidebarFooter>
         </Sidebar>
@@ -113,51 +109,22 @@ export default function DocsLayout({
           <Header className="justify-between py-2">
             <div className="flex items-center gap-4">
               <SidebarTrigger />
-              <h1 className="text-xl font-bold">Documentation</h1>
             </div>
             <div className="flex gap-2 items-center pr-0 lg:pr-8">
               <SearchDialog searchData={allDocs} />
               <ModeToggle />
               <Button
-                onClick={() =>
-                  router.push('https://github.com/sanjayc208/pinedocs')
-                }
+                onClick={() => router.push('https://github.com/ltvprotocol')}
               >
-                <Github className="h-[1.2rem] w-[1.2rem] transition-all" />
+                <RiGithubFill className="h-[1.2rem] w-[1.2rem] transition-all" />
               </Button>
             </div>
           </Header>
-          {/* <div className={`grid xl:grid xl:grid-cols-[1fr_270px]`}> */}
-          <main className="overflow-auto p-6">{children}</main>
+          <main className="overflow-auto w-full max-w-4xl mx-auto p-6 lg:px-0 scrollbar-hide">
+            <PageWrapper>{children}</PageWrapper>
+          </main>
         </MainContent>
       </SidebarProvider>
-
-      {/* Right Sidebar Provider */}
-      {/* <SidebarProvider defaultOpen={false} defaultSide="right" defaultMaxWidth={300} showIconsOnCollapse={true}>
-        <Sidebar>
-          <SidebarHeader>
-            <SidebarTrigger />
-            <Title>Documentation</Title>
-            <BookOpen className="h-5 w-5" />
-          </SidebarHeader>
-
-          <SidebarContent>
-            <SidebarMenu>
-              <SidebarMenuItem icon={<BookOpen className="h-5 w-5" />} label="Getting Started" href="/docs/getting-started" />
-              <SidebarMenuItem icon={<Settings className="h-5 w-5" />} label="Configuration" href="/docs/configuration" />
-              <SidebarMenuItem icon={<FileText className="h-5 w-5" />} label="API Reference" defaultOpen={true}>
-                <NestedLink href="/docs/api/overview">Overview</NestedLink>
-                <NestedLink href="/docs/api/endpoints">Endpoints</NestedLink>
-                <NestedLink href="/docs/api/authentication">Authentication</NestedLink>
-              </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarContent>
-
-          <SidebarFooter>
-            <div className="text-sm text-gray-500">v1.0.0</div>
-          </SidebarFooter>
-        </Sidebar>
-      </SidebarProvider> */}
     </SidebarLayout>
   );
 }
