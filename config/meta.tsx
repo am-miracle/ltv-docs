@@ -1,11 +1,10 @@
 export const meta = {
   metadataBase: new URL('https://docs.ltv.finance'),
-  title: 'LTV Finance - Documentation',
+  title: 'LTV Protocol - Documentation',
   description:
-    'Documentation for LTV Finance - Curatorless Leveraged Tokenized Vaults with Constant Target Loan-To-Value Ratio',
-  authors: [{ name: 'LTV Finance Team' }],
+    'Documentation for LTV Protocol - Curatorless Leveraged Tokenized Vaults with Constant Target Loan-To-Value Ratio',
+  authors: [{ name: 'LTV Protocol Team' }],
   keywords: [
-    'LTV Finance',
     'LTV Protocol',
     'leveraged tokens',
     'DeFi',
@@ -18,28 +17,28 @@ export const meta = {
     'blockchain',
     'smart contracts',
   ],
-  publisher: 'LTV Finance',
-  creator: 'LTV Finance',
+  publisher: 'LTV Protocol',
+  creator: 'LTV Protocol',
   openGraph: {
     type: 'website',
-    title: 'LTV Finance - Documentation',
+    title: 'LTV Protocol - Documentation',
     description:
-      'Documentation for LTV Finance - Curatorless Leveraged Tokenized Vaults with Constant Target Loan-To-Value Ratio',
+      'Documentation for LTV Protocol - Curatorless Leveraged Tokenized Vaults with Constant Target Loan-To-Value Ratio',
     images: [
       {
-        url: '/og_image.png',
+        url: '/',
         width: 1200,
         height: 630,
-        alt: 'LTV Finance Documentation',
+        alt: 'LTV Protocol Documentation',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'LTV Finance - Documentation',
+    title: 'LTV Protocol - Documentation',
     description:
-      'Documentation for LTV Finance - Curatorless Leveraged Tokenized Vaults with Constant Target Loan-To-Value Ratio',
-    images: ['/og_image.png'],
+      'Documentation for LTV Protocol - Curatorless Leveraged Tokenized Vaults with Constant Target Loan-To-Value Ratio',
+    images: ['/'],
     creator: '@ltvprotocol',
   },
   // SEO Enhancements
