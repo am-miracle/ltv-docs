@@ -2,18 +2,6 @@
 
 Documentation for LTV Finance - Curatorless Leveraged Tokenized Vaults with Constant Target Loan-To-Value Ratio.
 
-## About LTV Finance
-
-LTV Finance is a revolutionary DeFi protocol that creates curatorless leveraged tokenized vaults with constant target loan-to-value ratios. Our protocol maximizes crypto yield securely through a trustless, permissionless, and curatorless system.
-
-## Features
-
-- **Trustless**: No need to trust centralized entities
-- **Permissionless**: Open access for all users
-- **Curatorless**: Automated management without human intervention
-- **Constant Target LTV**: Maintains optimal loan-to-value ratios automatically
-- **ERC-4626 Compliant**: Standard vault interface for seamless integration
-
 ## Getting Started
 
 ### Prerequisites
@@ -25,30 +13,21 @@ LTV Finance is a revolutionary DeFi protocol that creates curatorless leveraged 
 
 ```bash
 # Install dependencies
-npm install
+pnpm install
 
 # Start development server
-npm run dev
+pnpm run dev
 ```
 
 ### Building for Production
 
 ```bash
 # Build the documentation site
-npm run build
+pnpm run build
 
 # Start production server
-npm start
+pnpm start
 ```
-
-## Documentation Structure
-
-- **Getting Started**: Introduction, Quick Start, Installation
-- **Protocol**: Overview, ERC-4626 Implementation, LTV Ratio Management, Auction System
-- **Smart Contracts**: Vault Contract, Auction Contract, ABI Reference
-- **Integrations**: Lending Protocols, Asset Support, Connectors
-- **Testnet**: Ghost Testnet, Getting Test Tokens, Testing Guide
-- **Research**: Protocol Paper, Mathematical Framework, Security Model
 
 ## Technologies
 
