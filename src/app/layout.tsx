@@ -1,6 +1,7 @@
 import { Roboto_Mono } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/theme-provider';
+import DynamicFavicon from '@/components/dynamic-favicon';
 import { Metadata } from 'next';
 import { meta } from '../../config/meta';
 
@@ -9,7 +10,21 @@ const robotoMono = Roboto_Mono({
   subsets: ['latin'],
 });
 
-export const metadata: Metadata = meta;
+export const metadata: Metadata = {
+  ...meta,
+  icons: {
+    icon: [
+      {
+        url: '/logos/short-logo-black.svg',
+        media: '(prefers-color-scheme: light)',
+      },
+      {
+        url: '/logos/short-logo-white.svg',
+        media: '(prefers-color-scheme: dark)',
+      },
+    ],
+  },
+};
 
 export default function RootLayout({
   children,
@@ -30,6 +45,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <DynamicFavicon />
           {children}
         </ThemeProvider>
       </body>
